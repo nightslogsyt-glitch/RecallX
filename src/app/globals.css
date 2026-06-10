@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bg-base: var(--background-base);
+  --color-glass-surface: var(--glass-surface);
+  --color-glass-border: var(--glass-border);
+  --shadow-glow: var(--glow-shadow);
+  --shadow-glow-lg: var(--glow-shadow-lg);
+}
+
+:root {
+  --background: #f8fafc;
+  --background-base: #f1f5f9;
+  --foreground: #0f172a;
+  --glass-surface: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.15);
+  --gradient-1: rgba(135, 206, 250, 0.4);
+  --gradient-2: rgba(173, 216, 230, 0.2);
+  --glow-shadow: 0 0 12px rgba(0, 0, 0, 0.15), inset 0 0 4px rgba(0, 0, 0, 0.08);
+  --glow-shadow-lg: 0 0 30px rgba(0, 0, 0, 0.25), inset 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --background: #020203;
+  --background-base: #050506;
+  --foreground: #EDEDEF;
+  --glass-surface: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --gradient-1: rgba(0, 100, 255, 0.15);
+  --gradient-2: rgba(50, 150, 255, 0.1);
+  --glow-shadow: 0 0 12px rgba(255, 255, 255, 0.15), inset 0 0 4px rgba(255, 255, 255, 0.08);
+  --glow-shadow-lg: 0 0 30px rgba(255, 255, 255, 0.25), inset 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  background-image: linear-gradient(120deg, var(--gradient-1) 0%, var(--background) 25%, var(--gradient-2) 50%, var(--background) 75%, var(--gradient-1) 100%);
+  background-size: 200% 200%;
+  animation: flag-wave 12s ease-in-out infinite;
+  background-attachment: fixed;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@keyframes flag-wave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
